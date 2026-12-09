@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -19,7 +20,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isSignedIn = false;
   bool _obscurePassword = true;
 
-  void _signUp() {
+  void _signUp() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
     String name = _namaController.text.trim();
     String username = _usernameController.text.trim();
     String password = _passwordController.text.trim();
@@ -38,10 +40,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
+    prefs.setString('fulname', name);
+    prefs.setString('username', username);
+    prefs.setString('password', password);
+
     print("Sign Up berhasil");
     print("Nama: $name");
     print("Nama Pengguna: $username");
     print("Password: $password");
+
+    Navigator.pushReplacementNamed(context, '/signin');
   }
 
   @override

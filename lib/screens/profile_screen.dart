@@ -27,6 +27,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     setState(() {
       isSignedIn=false;
     });  
+    Navigator.pushNamed(context, '/signin');
   }
 
   @override

@@ -10,6 +10,7 @@ import 'package:flutter_wisata_candi_2627_51/screens/sign_in_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/sign_up_screen.dart';
 
+
 void main() {
   runApp(MultiProvider(
       providers: [
@@ -46,7 +47,13 @@ class MyApp extends StatelessWidget {
       // theme: ThemeData(
       //   colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       // ),
-      home: SignUpScreen(),
+      home: MainScreen(),
+      initialRoute: '/',
+      routes: {
+        '/homescreen' : (context) => const HomeScreen(),
+        '/signin' :(context) => const SignInScreen(),
+        '/signup' :(context) => const SignUpScreen()
+      },
     );
   }
 }
